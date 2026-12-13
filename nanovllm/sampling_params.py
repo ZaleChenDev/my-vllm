@@ -1,0 +1,16 @@
+from dataclasses import dataclass
+
+@dataclass(slots=True)
+class SamplingParams:
+    temperature: float=1.0
+    max_tokens: int=64
+    ignore_eos: bool=False
+
+    def __post_init__(self):
+        if self.temperature <= 1e-10:
+            raise ValueError("temperature 必须大于 1e-10")
+
+        if self.max_tokens < 1:
+            raise ValueError("max_tokens 必须至少为 1")
+
+        
