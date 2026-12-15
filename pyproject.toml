@@ -8,6 +8,8 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "safetensors>=0.8.0",
+    "torch==2.15.0",
     "transformers==5.26.0",
 ]
 
